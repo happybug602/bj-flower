@@ -1,40 +1,33 @@
 import useFlowerStore from "@/store/useFlowerStore";
-import { MapPin, ChevronDown, ChevronRight } from "lucide-react";
+import { Flower2 } from "lucide-react";
 
 export default function DistrictSelector() {
-  const { districts, expandedDistrict, toggleDistrict } = useFlowerStore();
+  const { selectedMonth, getFlowersByMonth } = useFlowerStore();
+  const monthFlowers = getFlowersByMonth();
 
   return (
     <div>
       <div className="flex items-center gap-2 mb-3">
-        <MapPin className="w-4 h-4 text-stone-500" />
+        <Flower2 className="w-4 h-4 text-stone-500" />
         <h2 className="text-lg font-serif font-semibold text-stone-800">
-          北京各区
+          {selectedMonth}月花卉
         </h2>
       </div>
-      <div className="space-y-1">
-        {districts.map((d) => {
-          const isExpanded = expandedDistrict === d.name;
-          return (
-            <button
-              key={d.id}
-              onClick={() => toggleDistrict(d.name)}
-              className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-sm transition-all duration-200 bg-white border border-stone-100 hover:border-stone-200 hover:shadow-sm text-left"
+      {monthFlowers.length > 0 ? (
+        <div className="space-y-2">
+          {monthFlowers.map((f) => (
+            <div
+              key={f.id}
+              className="flex items-center gap-2 px-3 py-2 rounded-xl bg-white border border-stone-100 text-sm"
             >
-              <MapPin className="w-3.5 h-3.5 text-emerald-500 flex-shrink-0" />
-              <span className="font-medium text-stone-700">{d.name}</span>
-              <span className="text-stone-400 text-xs flex-1">
-                {d.description}
-              </span>
-              {isExpanded ? (
-                <ChevronDown className="w-4 h-4 text-stone-400" />
-              ) : (
-                <ChevronRight className="w-4 h-4 text-stone-400" />
-              )}
-            </button>
-          );
-        })}
-      </div>
+              <span className="font-medium text-stone-700">{f.name}</span>
+              <span className="text-stone-400 text-xs">{f.family}</span>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <p className="text-stone-400 text-sm">该月份暂无花卉记录</p>
+      )}
     </div>
   );
 }

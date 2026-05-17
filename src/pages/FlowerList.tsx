@@ -1,17 +1,14 @@
 import useFlowerStore from "@/store/useFlowerStore";
 import FlowerCard from "@/components/FlowerCard";
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft, Flower2, Calendar, MapPin } from "lucide-react";
+import { ArrowLeft, Flower2, Calendar } from "lucide-react";
 import { months } from "@/data/months";
 
 export default function FlowerList() {
-  const { selectedMonth, expandedDistrict, getFlowersByDistrict } =
-    useFlowerStore();
+  const { selectedMonth, getFlowersByMonth } = useFlowerStore();
   const navigate = useNavigate();
   const currentMonthData = months.find((m) => m.value === selectedMonth);
-  const districtFlowers = expandedDistrict
-    ? getFlowersByDistrict(expandedDistrict)
-    : [];
+  const monthFlowers = getFlowersByMonth();
 
   return (
     <div className="min-h-screen bg-[#FAF7F2]">
@@ -29,17 +26,8 @@ export default function FlowerList() {
                 {currentMonthData?.label}花卉
               </h1>
               <div className="flex items-center gap-2 text-xs text-stone-400">
-                <span className="flex items-center gap-1">
-                  <Calendar className="w-3 h-3" />
-                  {currentMonthData?.label}
-                </span>
-                {expandedDistrict && (
-                  <span className="flex items-center gap-1">
-                    <MapPin className="w-3 h-3" />
-                    {expandedDistrict}
-                  </span>
-                )}
-                <span>共 {districtFlowers.length} 种</span>
+                <Calendar className="w-3 h-3" />
+                <span>{currentMonthData?.label}</span>
               </div>
             </div>
           </div>
@@ -47,9 +35,9 @@ export default function FlowerList() {
       </header>
 
       <main className="max-w-5xl mx-auto px-6 py-8">
-        {districtFlowers.length > 0 ? (
+        {monthFlowers.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-            {districtFlowers.map((flower, index) => (
+            {monthFlowers.map((flower, index) => (
               <div
                 key={flower.id}
                 style={{ animationDelay: `${index * 80}ms` }}
@@ -68,7 +56,7 @@ export default function FlowerList() {
               暂无花卉
             </h3>
             <p className="text-stone-400 text-sm mb-6">
-              当前筛选条件下没有找到花卉，请尝试调整月份或区域
+              该月份暂无花卉记录，请尝试其他月份
             </p>
             <button
               onClick={() => navigate("/")}
